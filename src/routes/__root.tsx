@@ -8,7 +8,11 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
+import { AuthSessionProvider } from "@lovable.dev/lovable-auth-js";
 import { useEffect, type ReactNode } from "react";
+
+import { loadSession } from "@/integrations/auth/session";
+import { lovable } from "@/integrations/lovable-client";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -19,9 +23,7 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">페이지를 찾을 수 없어요</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          주소가 바뀌었거나 없는 페이지입니다.
-        </p>
+        <p className="mt-2 text-sm text-muted-foreground">주소가 바뀌었거나 없는 페이지입니다.</p>
         <div className="mt-6">
           <Link
             to="/"
@@ -74,6 +76,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  headers: () => ({ "Cache-Control": "private, no-store" }),
+  beforeLoad: async () => ({ session: await loadSession() }),
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -82,10 +86,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Stock Flow — 재고 관리 서비스" },
-      { name: "description", content: "입출고부터 재주문까지, 흩어진 재고를 한 화면에서 관리하세요." },
+      {
+        name: "description",
+        content: "입출고부터 재주문까지, 흩어진 재고를 한 화면에서 관리하세요.",
+      },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "Stock Flow — 재고 관리 서비스" },
-      { property: "og:description", content: "입출고부터 재주문까지, 흩어진 재고를 한 화면에서 관리하세요." },
+      {
+        property: "og:description",
+        content: "입출고부터 재주문까지, 흩어진 재고를 한 화면에서 관리하세요.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -130,12 +140,14 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
+  const { queryClient, session } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <AuthSessionProvider client={lovable.auth} session={session}>
+        <Outlet />
+      </AuthSessionProvider>
     </QueryClientProvider>
   );
 }

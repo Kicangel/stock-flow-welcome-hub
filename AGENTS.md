@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Sign-in uses Lovable Auth (managed accounts, hosted pages); never call `supabase.auth` or build an in-app password form. Why: the user chose Google sign-in on the hosted pages.
+- Signed-in pages guard on `context.session` in `beforeLoad` and redirect to `/`. Why: the root route loads the session once for every route.

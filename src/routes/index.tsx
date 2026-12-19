@@ -1,13 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  BellRing,
-  ClipboardList,
-  History,
-  ScanBarcode,
-  Store,
-  Warehouse,
-} from "lucide-react";
+import { BellRing, ClipboardList, History, ScanBarcode, Store, Warehouse } from "lucide-react";
 
 import { Logo } from "@/components/landing/Logo";
 import { StockPreview } from "@/components/landing/StockPreview";
@@ -17,7 +9,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
+import { SignInButtons } from "@/integrations/auth/auth-controls";
 
 const title = "Stock Flow — 쇼핑몰 재고를 한 화면에서";
 const description =
@@ -107,6 +99,14 @@ const faqs = [
   },
 ];
 
+// Google is the only sign-in method, so signing in also creates the account.
+const authProps = {
+  locale: "ko",
+  callbackURL: "/dashboard",
+  errorCallbackURL: "/auth-error",
+  showSignUp: false,
+} as const;
+
 function Welcome() {
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -130,14 +130,7 @@ function Welcome() {
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" size="sm">
-              로그인
-            </Button>
-            <Button size="sm" className="hidden sm:inline-flex">
-              무료로 시작하기
-            </Button>
-          </div>
+          <SignInButtons {...authProps} placement="header" />
         </div>
       </header>
 
@@ -159,19 +152,7 @@ function Welcome() {
                 여러 스토어와 창고의 수량을 하나로 모으고, 입출고는 바코드로 기록하세요. 품절되기
                 전에 Stock Flow가 먼저 알려 드립니다.
               </p>
-              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <Button size="lg" className="h-12 w-full px-7 text-base sm:w-auto">
-                  무료로 시작하기
-                  <ArrowRight className="size-4" />
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="h-12 w-full px-7 text-base sm:w-auto"
-                >
-                  로그인
-                </Button>
-              </div>
+              <SignInButtons {...authProps} placement="hero" className="mt-9" />
             </div>
 
             <div className="mt-16 sm:mt-20">
@@ -264,22 +245,7 @@ function Welcome() {
                 계정을 만들고 상품 목록만 올리면 바로 시작할 수 있습니다.
               </p>
             </div>
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <Button
-                size="lg"
-                className="h-12 bg-signal px-7 text-base text-signal-foreground hover:bg-signal/90"
-              >
-                무료로 시작하기
-                <ArrowRight className="size-4" />
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="h-12 border-ink-border bg-transparent px-7 text-base text-ink-foreground hover:bg-ink-border hover:text-ink-foreground"
-              >
-                로그인
-              </Button>
-            </div>
+            <SignInButtons {...authProps} placement="band" />
           </div>
         </section>
       </main>
