@@ -22,14 +22,14 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">페이지를 찾을 수 없어요</h2>
-        <p className="mt-2 text-sm text-muted-foreground">주소가 바뀌었거나 없는 페이지입니다.</p>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <p className="mt-2 text-sm text-muted-foreground">This page has moved or doesn't exist.</p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            홈으로
+            Go home
           </Link>
         </div>
       </div>
@@ -48,10 +48,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          페이지를 불러오지 못했어요
+          This page didn't load
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          잠시 후 다시 시도하거나 홈으로 돌아가 주세요.
+          Try again in a moment, or head back home.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -61,13 +61,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            다시 시도
+            Try again
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            홈으로
+            Go home
           </a>
         </div>
       </div>
@@ -85,16 +85,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Stock Flow — 재고 관리 서비스" },
+      { title: "Stock Flow — Inventory management" },
       {
         name: "description",
-        content: "입출고부터 재주문까지, 흩어진 재고를 한 화면에서 관리하세요.",
+        content: "From receiving to reordering, manage all your scattered stock on one screen.",
       },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Stock Flow — 재고 관리 서비스" },
+      { property: "og:title", content: "Stock Flow — Inventory management" },
       {
         property: "og:description",
-        content: "입출고부터 재주문까지, 흩어진 재고를 한 화면에서 관리하세요.",
+        content: "From receiving to reordering, manage all your scattered stock on one screen.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -127,7 +127,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="ko">
+    <html lang="en">
       <head>
         <HeadContent />
       </head>

@@ -11,10 +11,10 @@ export const Route = createFileRoute("/dashboard")({
   },
   head: () => ({
     meta: [
-      { title: "내 재고 — Stock Flow" },
-      { name: "description", content: "Stock Flow에 로그인한 뒤 처음 만나는 화면입니다." },
-      { property: "og:title", content: "내 재고 — Stock Flow" },
-      { property: "og:description", content: "Stock Flow에 로그인한 뒤 처음 만나는 화면입니다." },
+      { title: "My inventory — Stock Flow" },
+      { name: "description", content: "Your first screen after signing in to Stock Flow." },
+      { property: "og:title", content: "My inventory — Stock Flow" },
+      { property: "og:description", content: "Your first screen after signing in to Stock Flow." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -33,7 +33,7 @@ function Dashboard() {
       <header className="border-b border-border bg-card">
         <div className="mx-auto grid h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-8">
           <Logo />
-          <AccountControls locale="ko" />
+          <AccountControls locale="en" />
         </div>
       </header>
 
@@ -43,14 +43,14 @@ function Dashboard() {
             <PackageCheck className="size-6" />
           </span>
           <h1 className="mt-6 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            {name ? `${name}님, 환영합니다` : "환영합니다"}
+            {name ? `Welcome, ${name}` : "Welcome"}
           </h1>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            계정이 준비됐습니다. 이제 이 화면에서 상품을 등록하고 재고를 관리하게 됩니다.
+            Your account is ready. This is where you'll add products and manage your stock.
           </p>
           {user?.email ? (
             <p className="mt-8 inline-flex max-w-full items-center gap-2 rounded-md border border-border bg-card px-4 py-3 text-sm">
-              <span className="shrink-0 text-muted-foreground">로그인 계정</span>
+              <span className="shrink-0 text-muted-foreground">Signed in as</span>
               <span className="min-w-0 truncate font-mono">{user.email}</span>
             </p>
           ) : null}

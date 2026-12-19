@@ -5,14 +5,14 @@ import { cn } from "@/lib/utils";
 type Status = "ok" | "low" | "out";
 
 const rows: { sku: string; name: string; qty: number; level: number; status: Status }[] = [
-  { sku: "TS-0142", name: "오버핏 코튼 티셔츠 · 블랙 M", qty: 428, level: 86, status: "ok" },
-  { sku: "BG-0031", name: "캔버스 토트백 · 아이보리", qty: 196, level: 58, status: "ok" },
-  { sku: "CP-0087", name: "볼캡 · 네이비", qty: 24, level: 14, status: "low" },
-  { sku: "SK-0210", name: "립 삭스 3팩 · 그레이", qty: 312, level: 72, status: "ok" },
-  { sku: "HD-0019", name: "후드 집업 · 차콜 L", qty: 3, level: 3, status: "out" },
+  { sku: "TS-0142", name: "Oversized cotton tee · Black M", qty: 428, level: 86, status: "ok" },
+  { sku: "BG-0031", name: "Canvas tote bag · Ivory", qty: 196, level: 58, status: "ok" },
+  { sku: "CP-0087", name: "Ball cap · Navy", qty: 24, level: 14, status: "low" },
+  { sku: "SK-0210", name: "Ribbed socks 3-pack · Grey", qty: 312, level: 72, status: "ok" },
+  { sku: "HD-0019", name: "Zip hoodie · Charcoal L", qty: 3, level: 3, status: "out" },
 ];
 
-const statusLabel: Record<Status, string> = { ok: "정상", low: "부족", out: "품절 임박" };
+const statusLabel: Record<Status, string> = { ok: "In stock", low: "Low", out: "Almost out" };
 
 const week = [42, 58, 51, 74, 66, 88, 63];
 
@@ -20,7 +20,7 @@ export function StockPreview() {
   return (
     <div
       role="img"
-      aria-label="Stock Flow 재고 현황 화면 예시"
+      aria-label="Example of the Stock Flow inventory screen"
       className="relative mx-auto w-full max-w-5xl"
     >
       <div className="overflow-hidden rounded-xl border border-ink-border bg-ink text-ink-foreground shadow-lift">
@@ -28,14 +28,16 @@ export function StockPreview() {
           <span className="size-2.5 rounded-full bg-ink-border" />
           <span className="size-2.5 rounded-full bg-ink-border" />
           <span className="size-2.5 rounded-full bg-ink-border" />
-          <span className="ml-3 truncate font-mono text-xs text-ink-muted">재고 현황 · 본사 창고</span>
+          <span className="ml-3 truncate font-mono text-xs text-ink-muted">
+            Inventory · Main warehouse
+          </span>
         </div>
 
         <div className="grid gap-px bg-ink-border sm:grid-cols-3">
           {[
-            { label: "전체 품목", value: "1,284", unit: "SKU" },
-            { label: "오늘 입고", value: "+320", unit: "개", icon: ArrowDownLeft },
-            { label: "오늘 출고", value: "−187", unit: "개", icon: ArrowUpRight },
+            { label: "Total items", value: "1,284", unit: "SKU" },
+            { label: "Received today", value: "+320", unit: "units", icon: ArrowDownLeft },
+            { label: "Shipped today", value: "−187", unit: "units", icon: ArrowUpRight },
           ].map((s) => (
             <div key={s.label} className="bg-ink px-5 py-4">
               <p className="flex items-center gap-1.5 text-xs text-ink-muted">
@@ -86,7 +88,7 @@ export function StockPreview() {
           </ul>
 
           <div className="hidden border-l border-ink-border p-5 lg:block">
-            <p className="text-xs text-ink-muted">최근 7일 출고량</p>
+            <p className="text-xs text-ink-muted">Shipped, last 7 days</p>
             <div className="mt-4 flex h-28 items-end gap-2">
               {week.map((v, i) => (
                 <span
@@ -97,7 +99,7 @@ export function StockPreview() {
               ))}
             </div>
             <div className="mt-2 flex justify-between font-mono text-[10px] text-ink-muted">
-              {["월", "화", "수", "목", "금", "토", "일"].map((d) => (
+              {["M", "T", "W", "T", "F", "S", "S"].map((d) => (
                 <span key={d} className="flex-1 text-center">
                   {d}
                 </span>
@@ -112,11 +114,11 @@ export function StockPreview() {
           <span className="grid size-6 place-items-center rounded-full bg-signal">
             <BellRing className="size-3.5" />
           </span>
-          재주문 알림
+          Reorder alert
         </p>
-        <p className="mt-2 text-sm font-medium">후드 집업 · 차콜 L</p>
+        <p className="mt-2 text-sm font-medium">Zip hoodie · Charcoal L</p>
         <p className="mt-0.5 text-xs text-muted-foreground">
-          남은 수량 3개 · 지금 발주하면 품절 없이 이어집니다.
+          3 left · Reorder now to stay in stock.
         </p>
       </div>
     </div>

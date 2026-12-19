@@ -19,7 +19,7 @@ function useSettle(setError: (message: string | null) => void): (pending: AuthOu
   const settle = async (pending: AuthOutcome): Promise<void> => {
     const result = await pending;
     if (result.error !== null) {
-      setError("로그인을 완료하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+      setError("We couldn't complete sign-in. Please try again in a moment.");
       return;
     }
     setError(null);
@@ -98,7 +98,7 @@ export function SignInButtons({
           className={cn(startClass[placement], "inline-flex")}
         >
           <Link to="/dashboard">
-            내 재고로 이동
+            Go to my inventory
             <ArrowRight className="size-4" />
           </Link>
         </Button>
@@ -117,7 +117,7 @@ export function SignInButtons({
             settle(lovable.auth.signIn(options));
           }}
         >
-          로그인
+          Sign in
         </Button>
       )}
       <Button
@@ -132,7 +132,7 @@ export function SignInButtons({
           }
         }}
       >
-        무료로 시작하기
+        Start for free
         {large ? <ArrowRight className="size-4" /> : null}
       </Button>
       {large ? (
@@ -145,7 +145,7 @@ export function SignInButtons({
             settle(lovable.auth.signIn(options));
           }}
         >
-          로그인
+          Sign in
         </Button>
       ) : null}
       {error !== null && (
@@ -181,7 +181,7 @@ export function AccountControls({
         <img src={user.image} alt="" className="size-8 shrink-0 rounded-full object-cover" />
       )}
       <span className="hidden max-w-48 truncate text-sm font-medium sm:block">
-        {user.name || user.email || "로그인됨"}
+        {user.name || user.email || "Signed in"}
       </span>
       <Button
         type="button"
@@ -189,10 +189,10 @@ export function AccountControls({
         size="sm"
         onClick={() => {
           const result = lovable.auth.openAccount({ locale });
-          setError(result.error ? "계정 관리 화면을 열지 못했습니다." : null);
+          setError(result.error ? "We couldn't open account settings." : null);
         }}
       >
-        계정 관리
+        Manage account
       </Button>
       <Button
         type="button"
@@ -202,7 +202,7 @@ export function AccountControls({
           settle(lovable.auth.signOut({ callbackURL: "/" }));
         }}
       >
-        로그아웃
+        Sign out
       </Button>
       {error !== null && (
         <p
